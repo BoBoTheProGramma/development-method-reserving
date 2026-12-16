@@ -1,4 +1,5 @@
 <img width="728" height="281" alt="image" src="https://github.com/user-attachments/assets/c42b8c2f-c61f-4dc2-a4ef-432e637d6f16" />
+
 Hello, thank you for checking out my project. I really appreciate you taking the time out of your day to explore this. This
 project was kind of an excuse to get started practicing VBA. Some aspects of this project could just be replicated with excel, in fact I did end up using the index function to verify the total IBNR that my macro calculated. Essentially, the three buttons in the main menu do three things.
 
