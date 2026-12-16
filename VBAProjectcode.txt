@@ -1,0 +1,116 @@
+Option Explicit
+
+Sub Calculate_Ultimate_Amount()
+
+    Worksheets("Claims Triangle").Select
+
+    Dim claim As Range
+    Dim year As Range
+    Dim claimyear As Range
+    Dim fac As Range
+    Dim c As Double
+    Dim sca As Range
+    Dim d As Double
+    Dim e As Double
+    Dim i As Integer
+    Dim le As Range
+    Dim ultamount As Double
+    
+    On Error GoTo ErrorHandler:
+    ' Asks the user to pick a claim from the claim triangle
+     Set claim = Application.InputBox( _
+        "Please select a claim from the claim development table.", _
+        Type:=8)
+    
+    'Conditions that keep the user bounded to the claims triangle
+    If Intersect(claim, Range("J6:AC25")) Is Nothing Or claim.Cells.Count > 1 Then
+        MsgBox "Please select a claim from the claim development table."
+        Exit Sub
+    ElseIf claim.Value = "" Then
+        MsgBox "I know claim triangles are confusing but please don't select a blank value in the table."
+        Exit Sub
+    End If
+    
+    'Asks the user to select either a historical year or a future year
+    Set year = Application.InputBox( _
+        "Please select a year from the claim development table or the future years table.", _
+        Type:=8)
+        
+    'Condition that keeps the user bounded to select only the years
+    If Intersect(year, Union(Range("I6:I25"), Range("AE6:AE25"))) Is Nothing Or year.Cells.Count > 1 Then
+        MsgBox "You're not listening. Death to this program! Go back to the main menu!"
+        Exit Sub
+    End If
+    
+    'Uses the column based months in conjunction with the year in order to set up a counter variable to prepare for iteration over the triangle
+    Set fac = Worksheets("Claims Triangle").Cells(5, claim.Column)
+    Set claimyear = Worksheets("Claims Triangle").Cells(claim.Row, 9)
+    
+    c = (year.Value - (fac.Value / 12)) - claimyear.Value + 1
+    
+    
+    'Iterates the triangle c spaces to the right and prepares in case a combination falls outside the claims triangle
+    If claim.Column + c < 10 Or claim.Column + c > 29 Then
+        MsgBox "Sorry, it seems like your combination has fallen outside the bounds of the claim triangle."
+        Exit Sub
+    End If
+
+    Set sca = claim.Offset(0, c)
+     
+     
+     
+    
+    
+    d = 1
+    e = 1
+    'If the user lands on a blank space, prepares to use age factors to predict the blank space
+    If sca.Value = "" And Not Intersect(sca, Range("J6:AC25")) Is Nothing Then
+        Set le = Worksheets("Claims Triangle").Cells(52, claim.Column)
+        For i = 1 To c
+            'Prepares in case a combination falls outside the claims triangle
+            If le.Column > 29 Then
+                MsgBox "Sorry, that combination falls outside the bounds of the claim triangle."
+                Exit Sub
+            End If
+            e = le.Value
+            d = d * e
+            Set le = le.Offset(0, 1)
+            
+            Next i
+            ultamount = d * claim.Value
+    Else
+        ultamount = sca.Value
+            
+    End If
+    
+          
+    
+    
+    
+        
+        
+
+        
+        
+            
+        
+        
+  
+    
+    MsgBox "Your claim is " & ultamount & " at the year " & year.Value
+    
+    Exit Sub
+    
+ErrorHandler:
+    MsgBox "If you're seeing this message, you either encountered an oversight I missed or you just don't want to play my game. If it's the latter, please play my game." & vbNewLine & Err.Description
+    
+    
+    
+    
+    
+    
+    
+        
+    
+End Sub
+
